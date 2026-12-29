@@ -10,6 +10,13 @@ A Firefox extension that keeps a bookmark folder in sync with your GitHub reposi
 
 Requires Firefox 140 or later (desktop). Not affiliated with or endorsed by GitHub.
 
+## Settings
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
+  <img src="docs/settings-light.png" width="560" alt="Settings page with token, folder location, sync interval and excluded repositories">
+</picture>
+
 ## Setup
 
 1. [Create a fine-grained token](https://github.com/settings/personal-access-tokens/new): all repositories, read-only Metadata.
