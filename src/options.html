@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Bookmarks for GitHub</title>
+  <link rel="icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon.svg" alt="" width="48" height="48">
+    <div><h1>Repo Bookmarks for GitHub</h1><p class="hint">Your repositories, always in your bookmarks.</p></div>
+  </header>
+  <form id="form">
+    <section>
+      <h2>Connection</h2>
+      <label for="token">Personal access token</label>
+      <div class="row">
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <button type="button" id="reveal" class="secondary">Show</button>
+      </div>
+      <p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token</a>
+        with access to <b>All repositories</b> and only the read-only <b>Metadata</b> permission.
+        It is stored unencrypted in this Firefox profile and sent only to api.github.com.</p>
+    </section>
+    <section>
+      <h2>Synchronisation</h2>
+      <label for="parent">Folder location</label>
+      <select id="parent"></select>
+      <label for="interval">Sync every</label>
+      <div class="row"><input id="interval" type="number" min="15" step="1"><span>minutes</span></div>
+      <label for="exclude">Excluded repositories</label>
+      <textarea id="exclude" rows="5" spellcheck="false" placeholder="old-project&#10;tmux-*"></textarea>
+      <p class="hint">One name per line. <code>*</code> matches anything.</p>
+    </section>
+    <footer>
+      <button type="submit">Save and sync now</button>
+      <p id="status" role="status"></p>
+    </footer>
+  </form>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
