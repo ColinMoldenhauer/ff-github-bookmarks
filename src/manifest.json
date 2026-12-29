@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "Repo Bookmarks for GitHub",
+  "version": "1.0.0",
+  "description": "Keeps a bookmark folder in sync with your GitHub repositories, public and private.",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "alarms",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_action": {
+    "default_title": "Repo Bookmarks for GitHub (settings)",
+    "default_icon": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "repo-bookmarks@colinmoldenhauer",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "authenticationInfo"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  }
+}

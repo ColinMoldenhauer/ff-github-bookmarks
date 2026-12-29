@@ -1,0 +1,41 @@
+name: CI and release
+
+on:
+  push:
+    paths: ["src/**", "test/**", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node test/test.js
+      - run: npx --yes web-ext lint --source-dir src
+
+  release:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        id: build
+        run: |
+          # the run number makes every build a new, higher version
+          version="$(jq -r .version src/manifest.json).${GITHUB_RUN_NUMBER}"
+          jq --arg v "$version" '.version = $v' src/manifest.json > tmp.json
+          mv tmp.json src/manifest.json
+          (cd src && zip -r "../repo-bookmarks-$version.zip" .)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "repo-bookmarks-$VERSION.zip" \
+            --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
